@@ -20,27 +20,31 @@ router.get('/logreg', function(req, res, next) {
 
 /* POST login/registration page. */
 router.post('/logreg', async function(req, res, next) {
-  var username = req.body.username
-  var password = req.body.password
-  console.log(username);
-  console.log(password);
-  var users = await User.find({username: username});
-  console.log(users);
-  if (!users.length) {
-    //res.send("<h1>Пользователь НЕ найден</h1>");
-    var user = new User({username: username, password: password})
-    await user.save();
-    req.session.user_id = user._id;
-    res.redirect('/');
-  } else {
-    //res.send("<h1>Пользователь найден</h1>");
-    var foundUser = users[0];
-    if (foundUser.checkPassword(password)) {
-      req.session.user_id = foundUser._id
-      res.redirect('/')
-    } else {
-      res.render('logreg', {title: 'Вход', error: 'Пароль не верный', active: 'login'});
+  try {
+    var username = (req.body.username || '').trim();
+    var password = req.body.password || '';
+
+    if (!username || !password) {
+      return res.render('logreg', {title: 'Вход', error: 'Введите имя и пароль', active: 'login'});
     }
+
+    var user = await User.findOne({username: username});
+    if (!user) {
+      // такого пользователя нет — создаём
+      user = new User({username: username, password: password});
+      await user.save();
+    } else if (!user.checkPassword(password)) {
+      return res.render('logreg', {title: 'Вход', error: 'Пароль не верный', active: 'login'});
+    }
+
+    req.session.user_id = user._id;
+    // дожидаемся сохранения сессии, и только потом делаем редирект
+    req.session.save(function(err) {
+      if (err) return next(err);
+      res.redirect('/');
+    });
+  } catch (err) {
+    next(err);
   }
 });
 

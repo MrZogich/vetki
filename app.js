@@ -27,7 +27,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
   secret: "JSTopics",
-  cookie: { maxAge: 60 * 1000 },
+  cookie: { maxAge: 60 * 60 * 1000 },
+  rolling: true,
   proxy: true,
   resave: true,
   saveUninitialized: true,
