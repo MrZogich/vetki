@@ -1,16 +1,21 @@
 var express = require('express');
 var router = express.Router();
 var User = require('../models/user').User;
+var data = require('../data').data;
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
   req.session.greeting = "Hi!!!";
-  res.render('index', { title: 'Express', counter: req.session.counter });
+  var order = ['async', 'arrays', 'closures'];
+  var topics = data.slice().sort(function(x, y) {
+    return order.indexOf(x.nick) - order.indexOf(y.nick);
+  });
+  res.render('index', { title: 'JavaScript', counter: req.session.counter, topics: topics, active: 'home' });
 });
 
 /* GET login/registration page. */
 router.get('/logreg', function(req, res, next) {
-  res.render('logreg', { title: 'Вход', error: null });
+  res.render('logreg', { title: 'Вход', error: null, active: 'login' });
 });
 
 /* POST login/registration page. */
@@ -34,7 +39,7 @@ router.post('/logreg', async function(req, res, next) {
       req.session.user_id = foundUser._id
       res.redirect('/')
     } else {
-      res.render('logreg', {title: 'Вход', error: 'Пароль не верный'});
+      res.render('logreg', {title: 'Вход', error: 'Пароль не верный', active: 'login'});
     }
   }
 });

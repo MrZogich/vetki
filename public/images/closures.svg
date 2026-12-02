@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Анимация: внутренняя функция меняет переменную count внешней функции">
+<style>
+  text{font-family:ui-monospace,Consolas,Menlo,monospace;fill:#d6deeb}
+  .t{font-family:system-ui,Arial,sans-serif}
+  .pass{animation:pass 2s ease-in-out infinite}
+  .bubble{transform-box:fill-box;transform-origin:center;animation:pop 2s ease-in-out infinite}
+  .n0{animation:n0 8s linear infinite}.n1{animation:n1 8s linear infinite}
+  .n2{animation:n2 8s linear infinite}.n3{animation:n3 8s linear infinite}
+  .inner{animation:glow 2s ease-in-out infinite}
+  .outer{animation:dash 1.6s linear infinite}
+  @keyframes pass{0%{transform:translateX(0);opacity:0}10%{opacity:1}58%{transform:translateX(-128px);opacity:1}66%,100%{transform:translateX(-128px);opacity:0}}
+  @keyframes pop{0%,58%{transform:scale(1)}66%{transform:scale(1.14)}78%,100%{transform:scale(1)}}
+  @keyframes glow{0%,100%{stroke-opacity:.5}20%{stroke-opacity:1}}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+  @keyframes n0{0%,16%{opacity:1}16.5%,91%{opacity:0}91.5%,100%{opacity:1}}
+  @keyframes n1{0%,16%{opacity:0}16.5%,41%{opacity:1}41.5%,100%{opacity:0}}
+  @keyframes n2{0%,41%{opacity:0}41.5%,66%{opacity:1}66.5%,100%{opacity:0}}
+  @keyframes n3{0%,66%{opacity:0}66.5%,91%{opacity:1}91.5%,100%{opacity:0}}
+</style>
+<rect width="800" height="450" rx="20" fill="#151922"/>
+<rect class="outer" x="60" y="60" width="680" height="300" rx="22" fill="none" stroke="#f7df1e" stroke-width="2" stroke-dasharray="10 8"/>
+<text class="t" x="86" y="96" font-size="17" style="fill:#f7df1e">createCounter()</text>
+<text class="t" x="86" y="118" font-size="12" style="fill:#9aa3b2">внешняя функция уже завершилась</text>
+<g class="bubble">
+  <circle cx="200" cy="230" r="64" fill="#1d2230" stroke="#4ade80" stroke-width="2"/>
+  <text class="t" x="200" y="200" text-anchor="middle" font-size="13" style="fill:#4ade80">count</text>
+  <text class="n0" x="200" y="252" text-anchor="middle" font-size="40" font-weight="700">0</text>
+  <text class="n1" x="200" y="252" text-anchor="middle" font-size="40" font-weight="700">1</text>
+  <text class="n2" x="200" y="252" text-anchor="middle" font-size="40" font-weight="700">2</text>
+  <text class="n3" x="200" y="252" text-anchor="middle" font-size="40" font-weight="700">3</text>
+</g>
+<line x1="270" y1="230" x2="400" y2="230" stroke="#3a4256" stroke-width="2" stroke-dasharray="5 7"/>
+<circle class="pass" cx="400" cy="230" r="9" fill="#f7df1e"/>
+<rect class="inner" x="400" y="180" width="290" height="100" rx="16" fill="#1d2230" stroke="#f7df1e" stroke-width="2"/>
+<text class="t" x="545" y="210" text-anchor="middle" font-size="13" style="fill:#f7df1e">внутренняя функция</text>
+<text x="545" y="245" text-anchor="middle" font-size="19">() =&gt; ++count</text>
+<text class="t" x="400" y="318" text-anchor="middle" font-size="14" style="fill:#9aa3b2">снаружи переменную не видно, но функция её помнит</text>
+<rect x="190" y="385" width="420" height="42" rx="10" fill="#0b0d11" stroke="#262b36"/>
+<text x="400" y="411" text-anchor="middle" font-size="15">counter.<tspan style="fill:#f7df1e">increment</tspan>();  // 1, 2, 3 ...</text>
+</svg>

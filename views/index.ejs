@@ -1,10 +1,64 @@
 <% layout('./layout/page.ejs') %>
-<% if(user) { %>
-    <h1>Привет <%= user.username %></h1>
-<% } else { %>
-    <h1>Привет незалогиненный пользователь</h1>
-    <p>Войдите, чтобы увидеть все страницы сайта.</p>
-<% } %>
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
+<section class="hero container">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6 reveal">
+      <span class="pill">ECMAScript · Node.js · браузер</span>
+      <h1>Язык, который <span class="accent">оживляет</span> веб</h1>
+      <p class="lead-text">От маленьких скриптов на странице до серверов и мобильных приложений. Три темы, с которых стоит начать знакомство с JavaScript — с анимированными схемами и примерами кода.</p>
+      <div class="hero-actions">
+        <% if(locals.user) { %>
+          <a class="btn-js" href="#topics">Открыть темы ↓</a>
+          <span class="hello">👋 Привет, <strong><%= user.username %></strong>!</span>
+        <% } else { %>
+          <a class="btn-js" href="/logreg">Войти и начать</a>
+          <a class="btn-ghost" href="#topics">Что внутри</a>
+        <% } %>
+      </div>
+    </div>
+    <div class="col-lg-6 reveal d2">
+      <img class="hero-img" src="/images/hero.svg" alt="Анимированный логотип JavaScript">
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="topics">
+  <div class="section-head reveal">
+    <h2>Три темы для старта</h2>
+    <p>Каждая тема — короткое объяснение, схема в движении и готовый пример кода.</p>
+  </div>
+  <div class="row g-4">
+    <% topics.forEach(function(t, i) { %>
+    <div class="col-md-6 col-lg-4 reveal d<%= i + 1 %>">
+      <a class="topic-card" href="<%= locals.user ? '/topics/' + t.nick : '/logreg' %>">
+        <img src="<%= t.avatar %>" alt="<%= t.title %>">
+        <div class="topic-card-body">
+          <span class="num">0<%= i + 1 %></span>
+          <h3><%= t.title %></h3>
+          <p><%= t.desc %></p>
+          <span class="more"><%= locals.user ? 'Открыть тему →' : 'Войти, чтобы открыть →' %></span>
+        </div>
+      </a>
+    </div>
+    <% }); %>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head reveal">
+    <h2>Почему JavaScript</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4 reveal d1"><div class="feature"><div class="ico">⚡</div><h3>Быстрый старт</h3><p>Достаточно браузера: откройте консоль разработчика и запускайте код сразу, без установки и настройки.</p></div></div>
+    <div class="col-md-4 reveal d2"><div class="feature"><div class="ico">🌐</div><h3>Работает везде</h3><p>Браузеры, серверы на Node.js, мобильные и настольные приложения — один язык для всех платформ.</p></div></div>
+    <div class="col-md-4 reveal d3"><div class="feature"><div class="ico">🧩</div><h3>Огромная экосистема</h3><p>Миллионы пакетов в npm: от веб-серверов и баз данных до игр и инструментов для дизайна.</p></div></div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="stats reveal">
+    <div class="stat"><div class="big" data-count="1995">0</div><p>год появления языка: его создал Брендан Эйх в Netscape</p></div>
+    <div class="stat"><div class="big" data-count="2009">0</div><p>год выхода Node.js — JavaScript пришёл на сервер</p></div>
+    <div class="stat"><div class="big" data-count="2015">0</div><p>год стандарта ES6: let, const, стрелочные функции, классы, промисы</p></div>
+    <div class="stat"><div class="big" data-count="<%= locals.counter || 0 %>">0</div><p>запросов страниц в вашей сессии</p></div>
+  </div>
+</section>
